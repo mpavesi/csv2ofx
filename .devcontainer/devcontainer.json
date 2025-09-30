@@ -1,0 +1,30 @@
+{
+    // Usa o Dockerfile que criamos na mesma pasta (.devcontainer/)
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+
+    // Sugere a extensão Python, que é essencial para o desenvolvimento
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python"
+            ]
+        }
+    },
+
+    // O nome que será exibido no VS Code
+    "name": "Python CSV to OFX Converter",
+
+    // Configurações do VS Code que serão aplicadas apenas DENTRO do contêiner
+    "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "files.eol": "\n" // Garante o Line Ending padrão para scripts
+    },
+
+    // Define comandos para executar após a criação do contêiner (opcional)
+    "postCreateCommand": "echo 'Ambiente pronto! Execute: python csv2ofx.py -h' > /dev/tty",
+
+    // Mapeamento de porta (não necessário para um CLI, mas útil para web apps)
+    // "forwardPorts": []
+}
